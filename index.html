@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e8">
+  <meta name="description" content="A little dinner invitation for Aria in Zürich.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>For Aria ♡</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="tiny">ZÜRICH · A LITTLE INVITATION</p>
+      <h1>Aria, let's go<br class="desktop-break"> on a date<span> ♡</span></h1>
+      <p class="intro">I've picked a few places I think you'll like.<br> You choose where and when — I'll take care of the rest.</p>
+      <a class="start" href="#restaurants">Let's pick a place <span aria-hidden="true">↓</span></a>
+    </header>
+    <section id="restaurants" class="restaurant-section" aria-labelledby="restaurant-title">
+      <div class="section-head">
+        <h2 id="restaurant-title">Where shall we eat?</h2>
+        <p>Four of your favourite cuisines. Tap Explore to have a little look.</p>
+      </div>
+      <div class="restaurant-grid">
+        <article class="restaurant-card" data-id="kju">
+          <img class="restaurant-photo kju-photo" src="images/kju.jpg" alt="The warmly lit bar at Kjū" loading="lazy" width="667" height="1000">
+          <div class="card-copy">
+            <div class="kicker">Japanese · Contemporary sushi</div>
+            <h3>Kjū</h3>
+            <p>Japanese flavours with a Nordic touch, beautifully crafted nigiri and a lovely evening atmosphere.</p>
+            <div class="address">Josefstrasse 112 · Zürich</div>
+            <div class="card-links"><a href="https://kju.ch/en" target="_blank" rel="noopener noreferrer">Explore ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Kju+Josefstrasse+112+Zurich" target="_blank" rel="noopener noreferrer">Location ↗</a></div>
+            <button type="button" class="choose" aria-pressed="false">Choose this one ♡</button>
+          </div>
+        </article>
+        <article class="restaurant-card" data-id="white-elephant">
+          <img class="restaurant-photo" src="images/white-elephant.jpg" alt="Colourful pendant lights in White Elephant's dining room" loading="lazy" width="512" height="512">
+          <div class="card-copy">
+            <div class="kicker">Thai · Classic Thai cuisine</div>
+            <h3>White Elephant</h3>
+            <p>Authentic Thai curries, fragrant spices and a warm, colourful setting. A little escape to Bangkok.</p>
+            <div class="address">Neumühlequai 42 · Zürich</div>
+            <div class="card-links"><a href="https://www.whiteelephant.ch/?lang=en" target="_blank" rel="noopener noreferrer">Explore ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=White+Elephant+Neumuhlequai+42+Zurich" target="_blank" rel="noopener noreferrer">Location ↗</a></div>
+            <button type="button" class="choose" aria-pressed="false">Choose this one ♡</button>
+          </div>
+        </article>
+        <article class="restaurant-card" data-id="zafferano">
+          <img class="restaurant-photo" src="images/zafferano.jpg" alt="Zafferano's elegant candlelit dining room" loading="lazy" width="512" height="512">
+          <div class="card-copy">
+            <div class="kicker">Italian · Classic &amp; contemporary</div>
+            <h3>Zafferano</h3>
+            <p>Beautiful Italian cooking by the Limmat — perfect for a slow dinner and a walk through the Old Town.</p>
+            <div class="address">Limmatquai 54 · Zürich</div>
+            <div class="card-links"><a href="https://www.bindella.ch/en/restaurants/zafferano" target="_blank" rel="noopener noreferrer">Explore ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Zafferano+Limmatquai+54+Zurich" target="_blank" rel="noopener noreferrer">Location ↗</a></div>
+            <button type="button" class="choose" aria-pressed="false">Choose this one ♡</button>
+          </div>
+        </article>
+        <article class="restaurant-card" data-id="bund-39">
+          <img class="restaurant-photo" src="images/bund-39.jpg" alt="The cosy dining room at BUND 39" loading="lazy" width="512" height="512">
+          <div class="card-copy">
+            <div class="kicker">Chinese · Shanghainese</div>
+            <h3>BUND 39 <span class="chinese">外滩39</span></h3>
+            <p>From dumplings to comforting Shanghai classics, a cosy spot to share a table full of delicious things.</p>
+            <div class="address">Bäckerstrasse 39 · Zürich</div>
+            <div class="card-links"><a href="https://www.bund39.cn/en" target="_blank" rel="noopener noreferrer">Explore ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=BUND+39+Backerstrasse+39+Zurich" target="_blank" rel="noopener noreferrer">Location ↗</a></div>
+            <button type="button" class="choose" aria-pressed="false">Choose this one ♡</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="picker" class="picker hidden" aria-labelledby="picker-title">
+      <h2 id="picker-title">Good choice <span>♡</span></h2>
+      <p id="picked-copy" aria-live="polite"></p>
+      <div class="choice-group">
+        <label class="label" for="date-input">When are you free?</label>
+        <input id="date-input" type="date" aria-describedby="date-help date-error" required>
+        <p id="date-help" class="helper"></p>
+        <p id="date-error" class="error" role="status"></p>
+      </div>
+      <div id="time-block" class="choice-group hidden" role="group" aria-labelledby="time-label">
+        <div class="label" id="time-label">What time?</div>
+        <div id="times" class="choices"></div>
+        <p id="time-help" class="helper">Choose your preferred dinner time (Zürich local time).</p>
+      </div>
+      <div id="final" class="final hidden" aria-live="polite">
+        <div class="heart" aria-hidden="true">♡</div>
+        <h2>Can't wait to see you!</h2>
+        <div id="summary" class="summary"></div>
+        <button id="copy" type="button">Copy my choice 💌</button>
+        <div id="copy-status" class="copy-status" role="status"></div>
+        <textarea id="copy-fallback" class="hidden" readonly aria-label="Your date choice to copy"></textarea>
+        <p class="note">Send your choice to PJ and he'll take care of the reservation.</p>
+      </div>
+    </section>
+    <footer>Made for Aria :)</footer>
+  </main>
+  <noscript><p class="noscript">Please enable JavaScript to choose your restaurant, date and time.</p></noscript>
+</body>
+</html>
